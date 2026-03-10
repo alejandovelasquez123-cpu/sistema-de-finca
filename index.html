@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de gestión diaria y reportes de la finca La Esperanza - Producción lechera y salud animal">
+    <title>Sistema de Gestión - Finca "La Esperanza"</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: min(95%, 1200px);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2.5rem 0 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        nav {
+            background-color: var(--dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .card-body strong {
+            color: var(--primary-dark);
+        }
+
+        .status-healthy {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .status-warning {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0 1.8rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            nav ul { flex-direction: column; gap: 1rem; }
+            h2 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Finca "La Esperanza"</h1>
+            <p>Sistema de Gestión Lechera y Salud Animal</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#registro">Registro Diario</a></li>
+                <li><a href="#reportes">Reportes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section id="registro">
+            <h2>Registro Diario</h2>
+            
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-header">Vaca #001</div>
+                    <div class="card-body">
+                        <p><strong>Fecha:</strong> 14 de mayo de 2024</p>
+                        <p><strong>Producción de leche:</strong> 18.5 litros</p>
+                        <p><strong>Estado de salud:</strong> <span class="status-healthy">Saludable</span></p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">Vaca #002</div>
+                    <div class="card-body">
+                        <p><strong>Fecha:</strong> 14 de mayo de 2024</p>
+                        <p><strong>Producción de leche:</strong> 15.2 litros</p>
+                        <p><strong>Estado de salud:</strong> <span class="status-warning">Revisión veterinaria programada</span></p>
+                    </div>
+                </article>
+
+                <!-- Puedes agregar más tarjetas aquí fácilmente -->
+            </div>
+        </section>
+
+        <section id="reportes">
+            <h2>Reportes Semanales</h2>
+            <div class="card">
+                <div class="card-header">Resumen de la semana (11–17 mayo 2024)</div>
+                <div class="card-body">
+                    <p>Próximamente: gráficos de producción, promedio por vaca, alertas de salud y tendencias.</p>
+                    <p>Total producción semanal estimada: <strong>— litros</strong></p>
+                    <p>Promedio por vaca: <strong>— litros/día</strong></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <p><strong>Ubicación:</strong> Vereda El Mirador, Municipio de Salento, Quindío</p>
+            <p><strong>Contacto:</strong> contacto@lafincaesperanza.com | Tel: +57 310 000 0000</p>
+            <p>&copy; 2024 — Sistema de Gestión Finca La Esperanza</p>
+        </div>
+    </footer>
+
+</body>
+</html>
